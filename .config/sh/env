@@ -48,6 +48,14 @@ export VIRTUALENVWRAPPER_VIRTUALENV=$DEFAULT_ASDF_PYTHON_BIN_DIR/virtualenv
 export VIRTUALENVWRAPPER_VIRTUALENV_ARGS='--always-copy'
 export WORKON_HOME=$HOME/virtualenvs
 
+# GPG
+#
+# Enables pinentry-tty usage which does not show popup window to enter password
+# This was needed in WSL terminals b/c whenever I hit Ctrl-C on the popup
+# it would destroy my terminal printing and I would have to close the pane
+# (didn't test to see if this is only Tmux in WSL and not all WSL terminals)
+export GPG_TTY=$(tty)
+
 # SSH
 export SSH_LOCAL_CONFIG_DIR=$HOME/.ssh/conf.d
 
